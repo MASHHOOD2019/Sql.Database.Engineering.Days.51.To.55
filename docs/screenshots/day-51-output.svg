@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="576" viewBox="0 0 980 576"><rect width="980" height="576" rx="10" fill="#0b1020"/><circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="66" cy="20" r="6" fill="#28c840"/><text x="88" y="25" fill="#8b9bb4" font-family="monospace" font-size="13">Day 51 - Sql.Database.Engineering.Days.51.To.55 - actual test output</text><text x="18" y="58" fill="#d6deeb" font-family="monospace" font-size="13">PASS 01: balanced entry posts and moves balances</text>
+<text x="18" y="77" fill="#d6deeb" font-family="monospace" font-size="13">PASS 02: multi-line entry balances in entry_balance_check (row=(3, 1200000, 1200000, 1))</text>
+<text x="18" y="96" fill="#d6deeb" font-family="monospace" font-size="13">PASS 03: unbalanced entry is refused at posting (rejected: entry does not balance: sum(debits) must equal sum(</text>
+<text x="18" y="115" fill="#d6deeb" font-family="monospace" font-size="13">  credits) over at least 2 lines)</text>
+<text x="18" y="134" fill="#d6deeb" font-family="monospace" font-size="13">PASS 04: refused entry remains draft and excluded from balances</text>
+<text x="18" y="153" fill="#d6deeb" font-family="monospace" font-size="13">PASS 05: single-line entry cannot post (rejected: entry does not balance: sum(debits) must equal sum(credits) </text>
+<text x="18" y="172" fill="#d6deeb" font-family="monospace" font-size="13">  over at least 2 lines)</text>
+<text x="18" y="191" fill="#d6deeb" font-family="monospace" font-size="13">PASS 06: inserting directly as posted is refused (rejected: journal entry must be inserted as draft, then post</text>
+<text x="18" y="210" fill="#d6deeb" font-family="monospace" font-size="13">  ed)</text>
+<text x="18" y="229" fill="#d6deeb" font-family="monospace" font-size="13">PASS 07: duplicate idempotency_key is rejected (no double post) (rejected: UNIQUE constraint failed: journal_e</text>
+<text x="18" y="248" fill="#d6deeb" font-family="monospace" font-size="13">  ntries.idempotency_key)</text>
+<text x="18" y="267" fill="#d6deeb" font-family="monospace" font-size="13">PASS 08: retry left exactly one entry and unchanged balances</text>
+<text x="18" y="286" fill="#d6deeb" font-family="monospace" font-size="13">PASS 09: float amount (10.5) is rejected, money is integer minor units (rejected: CHECK constraint failed: typ</text>
+<text x="18" y="305" fill="#d6deeb" font-family="monospace" font-size="13">  eof(debit_minor) = &#x27;integer&#x27; AND debit_minor &gt;= 0)</text>
+<text x="18" y="324" fill="#d6deeb" font-family="monospace" font-size="13">PASS 10: negative amount is rejected (rejected: CHECK constraint failed: typeof(debit_minor) = &#x27;integer&#x27; AND d</text>
+<text x="18" y="343" fill="#d6deeb" font-family="monospace" font-size="13">  ebit_minor &gt;= 0)</text>
+<text x="18" y="362" fill="#d6deeb" font-family="monospace" font-size="13">PASS 11: two-sided line (debit and credit) is rejected (rejected: CHECK constraint failed: (debit_minor &gt; 0 AN</text>
+<text x="18" y="381" fill="#d6deeb" font-family="monospace" font-size="13">  D credit_minor = 0)</text>
+<text x="18" y="400" fill="#d6deeb" font-family="monospace" font-size="13">        OR (credit_minor &gt; 0 AND debit_minor = 0))</text>
+<text x="18" y="419" fill="#d6deeb" font-family="monospace" font-size="13">PASS 12: zero line is rejected (rejected: CHECK constraint failed: (debit_minor &gt; 0 AND credit_minor = 0)</text>
+<text x="18" y="438" fill="#d6deeb" font-family="monospace" font-size="13">        OR (credit_minor &gt; 0 AND debit_minor = 0))</text>
+<text x="18" y="457" fill="#d6deeb" font-family="monospace" font-size="13">PASS 13: caller guard rejects float before it reaches the DB</text>
+<text x="18" y="476" fill="#d6deeb" font-family="monospace" font-size="13">PASS 14: posted entry header cannot be updated (rejected: posted journal entries are immutable; post a reversa</text>
+<text x="18" y="495" fill="#d6deeb" font-family="monospace" font-size="13">  l)</text>
+<text x="18" y="514" fill="#d6deeb" font-family="monospace" font-size="13">PASS 15: posted entry cannot be un-posted (rejected: posted journal entries are immutable; post a reversal)</text>
+<text x="18" y="533" fill="#d6deeb" font-family="monospace" font-size="13">PASS 16: posted entry cannot be deleted (rejected: posted journal entries cannot be deleted; post a reversal)</text>
+<text x="18" y="552" fill="#d6deeb" font-family="monospace" font-size="13">PASS 17: posted line cannot be updated (rejected: lines of a posted entry are immutable)</text>
+<text x="18" y="571" fill="#d6deeb" font-family="monospace" font-size="13">PASS 18: posted line cannot be deleted (rejected: lines of a posted entry are immutable)</text></svg>
