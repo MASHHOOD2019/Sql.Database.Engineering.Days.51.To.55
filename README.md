@@ -9,6 +9,13 @@ accounts kept in spreadsheets drift: an edited row rewrites history and
 nothing proves debits still equal credits. A double-entry ledger makes
 the database itself refuse an unbalanced or rewritten posting.
 
+Research basis: double-entry bookkeeping - every transaction is
+recorded with equal debits and credits so the accounting equation
+(assets = liabilities + equity) stays in balance and errors surface
+in the trial balance. Sources:
+https://en.wikipedia.org/wiki/Double-entry_bookkeeping_system
+and https://simplifyingfinance.org/learn/double-entry-bookkeeping/
+
 Design: integer minor units only (floats rejected even though SQLite
 column affinity would accept them), exactly one of debit/credit positive
 per line, entries born as drafts and postable only with at least two
