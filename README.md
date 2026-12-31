@@ -36,6 +36,47 @@ python3 verify.py
 
 ![Day 51 actual test output](docs/screenshots/day-51-output.svg)
 
+## Day 53: FIFO Inventory Valuation (SQL)
+
+[`day-53-fifo-inventory-valuation/`](day-53-fifo-inventory-valuation/) -
+identical steel sheets bought in January and March sit in one pile, but
+they did not cost the same. FIFO charges the oldest cost layers to cost
+of goods sold first and leaves the newest costs in closing inventory;
+done with a running average or float money, the stock value quietly
+stops reconciling with the ledger.
+
+Research basis: FIFO is a cost-flow assumption implemented as genuine
+cost layers - each receipt keeps its quantity and unit cost, consumption
+draws layers oldest-first, and stock value is always the sum of
+remaining quantity times unit cost across open layers. Under IAS 2,
+FIFO and weighted average are the permitted formulas for
+interchangeable goods, which makes FIFO the default in IFRS reporting.
+Sources: https://nordlet.com/en/docs/glossary/fifo-inventory-valuation
+and https://www.4calculators.com/calculators/fifo-inventory-valuation-calculator/
+
+Design: perpetual FIFO in self-contained SQLite with money as integer
+minor units only (float costs rejected by CHECK). The database itself
+enforces the invariants: layers are received whole, layer identity and
+unit cost are immutable, allocation triggers verify item match, original
+cost and sufficient layer stock before decrementing, returns restore
+the original layers at original cost capped at the original allocation,
+and issues are immutable - correction happens by return, never by
+editing history. Views give inventory value per item, COGS per issue,
+net COGS after returns, and layer ageing. Allocation runs in an
+explicit transaction that rolls back whole on insufficient stock: no
+partial allocation, no orphan header.
+
+Tests: 42/42 asserted checks pass in verify.py, with exact COGS and
+closing-value numbers, oversell and over-return refusals, and
+receipts = COGS + closing reconciliation per item.
+
+```bash
+cd day-53-fifo-inventory-valuation
+python3 verify.py
+```
+
+![Day 53 actual test output](docs/screenshots/day-53-output.svg)
+
 ## Contributors
 
 - **Mashhood Ali** ([@MASHHOOD2019](https://github.com/MASHHOOD2019)) - author and maintainer.
