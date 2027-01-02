@@ -77,6 +77,23 @@ python3 verify.py
 
 ![Day 53 actual test output](docs/screenshots/day-53-output.svg)
 
+## Day 55: Double-Entry Ledger (SQL)
+
+[`day-55-double-entry-ledger/`](day-55-double-entry-ledger/) - SQLite double-entry ledger where the database itself refuses unbalanced journal entries, negative or floating point postings, edits to posted entries, and entries in a closed period.
+
+Research basis: Double-entry bookkeeping treats every transaction as a movement between at least two accounts, so total debits must equal total credits for each entry and therefore for the whole ledger, which is what makes the trial balance a real integrity check rather than a report (https://harikharel.dev/study/practical/ledger/). Putting that rule in database triggers instead of application code means every future writer, script, or manual SQL session is held to it, and integer minor units keep money exact with no floating point rounding (https://arsalan.sh/blog/a-ledger-that-never-edits/).
+
+Design: Accounts carry a type and a normal side that must agree, journal entries start as drafts and collect debit and credit lines in integer minor units, and a posting trigger allows the move to posted only when at least two lines balance exactly inside an open period. Posted entries and their lines are immutable, so corrections need a new reversing entry, periods cannot close with drafts pending and cannot reopen, and balances are derived from posted lines through the account_balances view with a trial_balance view whose debit and credit totals must match.
+
+Tests: 25/25 checks passed, covering balanced and compound posting, exact cash and revenue balances, a trial balance totalling 200000 on both sides, rejected unbalanced and single-line entries, rejected zero, negative, and floating point amounts, invalid side and unknown account rejection, posted entry immutability, and the full period close lock including rejected entries in a closed period.
+
+```bash
+cd day-55-double-entry-ledger
+python3 verify.py
+```
+
+![Day 55 actual test output](docs/screenshots/day-55-output.svg)
+
 ## Contributors
 
 - **Mashhood Ali** ([@MASHHOOD2019](https://github.com/MASHHOOD2019)) - author and maintainer.
